@@ -1,18 +1,18 @@
-/* Full page background */
+/* ---------- Reset & Full Page Background ---------- */
 html, body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
   width: 100%;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
   background-image: url('https://i.pinimg.com/1200x/21/48/45/2148452e4ad19a5be7a878e80069ea2d.jpg');
   background-size: cover;
   background-position: top center;
   background-repeat: no-repeat;
-  font-family: Arial, sans-serif;
-  overflow-x: hidden;
 }
 
-/* Body flex for centering */
+/* ---------- Body Flex for Centering Container ---------- */
 body {
   display: flex;
   justify-content: center;
@@ -21,19 +21,19 @@ body {
   box-sizing: border-box;
 }
 
-/* Main container */
+/* ---------- Main Container ---------- */
 .container {
   background: #ffffff;
   padding: 20px;
   border-radius: 12px;
   width: 95%;
-  max-width: 500px; /* smaller max-width for mobile */
+  max-width: 500px; /* Mobile-friendly */
   text-align: center;
   box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
   position: relative;
 }
 
-/* Date & Time */
+/* ---------- Date & Time ---------- */
 .date-time {
   font-size: 14px;
   font-weight: bold;
@@ -46,24 +46,33 @@ body {
   display: inline-block;
 }
 
-/* App title */
+/* ---------- App Title ---------- */
 h1 {
   margin: 12px 0 15px 0;
   color: #333333;
   font-size: 1.5rem;
 }
 
-/* Input & button responsive */
+/* ---------- Search Bar Container ---------- */
+.search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+/* Input Field */
 input[type="text"] {
   padding: 10px;
-  width: 60%;
+  flex: 1;
   max-width: 180px;
   border: 1px solid #ccc;
   border-radius: 6px;
-  margin-right: 8px;
   font-size: 16px;
 }
 
+/* Search Button */
 button {
   padding: 10px 16px;
   border: none;
@@ -79,7 +88,7 @@ button:hover {
   background-color: #2c5d8a;
 }
 
-/* Weather card styling */
+/* ---------- Weather Card ---------- */
 .weather-card {
   margin-top: 20px;
   padding: 15px;
@@ -88,27 +97,26 @@ button:hover {
   box-shadow: 0 6px 15px rgba(0,0,0,0.1);
 }
 
-/* Forecast container flex */
+/* Forecast Container */
 .forecast {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  margin-top: 15px;
+  justify-content: center;
   gap: 10px;
-  color: #000;
+  margin-top: 15px;
 }
 
-/* Each day card */
+/* Each Forecast Day Card */
 .forecast-day {
   background: #f7f9fc;
   padding: 10px;
   border-radius: 10px;
   min-width: 100px;
-  flex: 1 1 40%; /* flexible width for mobile */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  flex: 1 1 40%; /* flexible for mobile */
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   transition: transform 0.2s;
 }
 
@@ -116,12 +124,12 @@ button:hover {
   transform: translateY(-3px);
 }
 
-/* Highlight today */
+/* Highlight Today */
 .forecast-day.today {
   background: #4a90e2;
   color: white;
   transform: scale(1.03);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
   border: 2px solid #2c6cb1;
 }
 
@@ -129,7 +137,7 @@ button:hover {
   filter: brightness(1.2);
 }
 
-/* Text styling */
+/* Forecast Text */
 .forecast-day p:first-child {
   font-weight: bold;
   margin-bottom: 8px;
@@ -146,14 +154,14 @@ button:hover {
   text-transform: capitalize;
 }
 
-/* Icon size */
+/* Forecast Icon */
 .forecast-day img {
   width: 50px;
   height: 50px;
   margin-bottom: 5px;
 }
 
-/* Responsive tweaks for tablets/desktops */
+/* ---------- Responsive: Tablets & Desktops ---------- */
 @media (min-width: 600px) {
   .container {
     max-width: 700px;
@@ -178,10 +186,15 @@ button:hover {
   }
 }
 
+/* ---------- Extra Small Mobile: Stack Input & Button ---------- */
+@media (max-width: 400px) {
+  .search-container {
+    flex-direction: column;
+    gap: 8px;
+  }
 
-.App-logo {
-  width: 80px;        /* adjust size */
-  height: 80px;
-  display: block;
-  margin: 0 auto 10px auto; /* center and add space below */
+  input[type="text"], button {
+    width: 100%;
+    max-width: none;
+  }
 }

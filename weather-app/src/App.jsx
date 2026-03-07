@@ -4,16 +4,15 @@ import "./App.css";
 function App() {
   const [city, setCity] = useState("");
   const [weather, setWeather] = useState(null);
-  const [currentTime, setCurrentTime] = useState(new Date()); // Live time state
+  const [currentTime, setCurrentTime] = useState(new Date());
 
-  const apiKey = "2e92101dbcf88fa9ff91f9c0bbbfb3bc"; // Your OpenWeather API key
+  const apiKey = "2e92101dbcf88fa9ff91f9c0bbbfb3bc";
 
   // Update the time every second
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentTime(new Date());
     }, 1000);
-
     return () => clearInterval(timer);
   }, []);
 
@@ -32,10 +31,10 @@ function App() {
       }
 
       const allForecast = data.list;
-      const today = allForecast[0]; // first reading as today
+      const today = allForecast[0];
       const futureForecast = allForecast
         .filter((item) => item.dt_txt.includes("12:00:00"))
-        .slice(0, 4); // next 4 days at 12:00 PM
+        .slice(0, 4);
 
       const dailyForecast = [today, ...futureForecast];
       setWeather({ city: data.city, daily: dailyForecast });
@@ -47,27 +46,25 @@ function App() {
 
   return (
     <div className="container">
-      {/* Live Date & Time at the top */}
+      {/* Live Date & Time */}
       <div className="date-time">
         {currentTime.toLocaleDateString()} | {currentTime.toLocaleTimeString()}
       </div>
 
-       {/* App Logo */}
-  <img
-    src="https://openweathermap.org/img/wn/01d@2x.png"
-    alt="Weather App Logo"
-    className="App-logo"
-  />
-
       <h1>Weather App</h1>
 
-      <input
-        type="text"
-        placeholder="Enter city"
-        onChange={(e) => setCity(e.target.value)}
-      />
-      <button onClick={getWeather}>Search</button>
+      {/* Search bar with icon */}
+      <div className="search-container">
+        
+        <input
+          type="text"
+          placeholder="Enter city"
+          onChange={(e) => setCity(e.target.value)}
+        />
+        <button onClick={getWeather}>Search</button>
+      </div>
 
+      {/* Weather results */}
       {weather && weather.daily && (
         <div className="weather-card">
           <h2>{weather.city.name}</h2>
