@@ -52,6 +52,13 @@ function App() {
         {currentTime.toLocaleDateString()} | {currentTime.toLocaleTimeString()}
       </div>
 
+       {/* App Logo */}
+  <img
+    src="https://openweathermap.org/img/wn/01d@2x.png"
+    alt="Weather App Logo"
+    className="App-logo"
+  />
+
       <h1>Weather App</h1>
 
       <input
