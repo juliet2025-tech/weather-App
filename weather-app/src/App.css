@@ -118,6 +118,7 @@ button:hover {
   align-items: center;
   box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   transition: transform 0.2s;
+  color: #000;
 }
 
 .forecast-day:hover {
