@@ -1,8 +1,0 @@
-[build]
-  base = "weather-app"
-  publish = "dist"
-  command = "npm run build"
-
-[context.production.environment]
-  VITE_API_KEY = "2e92101dbcf88fa9ff91f9c0bbbfb3bc"
-  NODE_VERSION = "18"
